@@ -56,18 +56,18 @@ TodoFlow 是一个面向个人使用、同时带管理后台的待办清单系�
 
 ```bash
 # 后端（JDK 17+、Maven）
-cd todoflow/backend
+cd 23060942-覃秋宇-项目源码/backend
 mvn clean package -DskipTests
 java -jar target/todoflow-backend-1.0.0.jar
 
 # 前端（Node.js 18+）
-cd todoflow/frontend
+cd 23060942-覃秋宇-项目源码/frontend
 npm install
 npm run dev      # 开发模式，http://127.0.0.1:5173
 npm run build    # 产物在 dist/，可复制到 运行程序/前端网页
 ```
 
-数据库连接、JWT 配置位于 `todoflow/backend/src/main/resources/application.yml`，默认使用本地 MySQL 的 `todoflow / todoflow123` 账号；建表脚本在该文件同级的 `sql/schema.sql`，应用启动时会自动执行（全部为 `CREATE TABLE IF NOT EXISTS`，可重复运行）。
+数据库连接、JWT 配置位于 `23060942-覃秋宇-项目源码/backend/src/main/resources/application.yml`，默认使用本地 MySQL 的 `todoflow / todoflow123` 账号；建表脚本在该文件同级的 `sql/schema.sql`，应用启动时会自动执行（全部为 `CREATE TABLE IF NOT EXISTS`，可重复运行）。
 
 ## 演示账号
 
@@ -80,7 +80,7 @@ npm run build    # 产物在 dist/，可复制到 运行程序/前端网页
 
 ```text
 .
-├─ todoflow/                      完整工程源码
+├─ 23060942-覃秋宇-项目源码/        完整工程源码
 │  ├─ backend/                    Spring Boot 3 后端（Maven 工程）
 │  │  └─ src/main/java/com/todoflow/
 │  │     ├─ controller/           接口层
@@ -102,7 +102,7 @@ npm run build    # 产物在 dist/，可复制到 运行程序/前端网页
 │     └─ package/                 启动脚本
 ├─ 运行程序/                       免安装可运行版本（jar + 前端静态文件 + 启动脚本）
 ├─ 截图/                          论文附录使用的界面图与设计图
-└─ *.docx                         课程设计论文
+└─ 23060942-覃秋宇-TodoFlow个人待办清单与分类管理平台.docx   课程设计论文
 ```
 
 ## 数据库设计
@@ -140,9 +140,9 @@ npm run build    # 产物在 dist/，可复制到 运行程序/前端网页
 
 ## 相关文档
 
-- 课程设计论文：`TodoFlow个人待办清单与分类管理平台-23060942-覃秋宇.docx`
+- 课程设计论文：`23060942-覃秋宇-TodoFlow个人待办清单与分类管理平台.docx`（含自动生成的目录与页码，正文重新编页）
 - 设计图（用例图、架构图、ER 图）：`截图/设计图/`
-- 测试结果：`todoflow/docs/paper/test_results.json`
+- 测试结果：`23060942-覃秋宇-项目源码/docs/paper/test_results.json`
 
 ## 说明
 
