@@ -1,0 +1,31 @@
+# ---- 构建产物 ----
+target/
+build/
+out/
+dist/
+*.class
+
+# ---- 依赖 ----
+node_modules/
+.npm/
+.pnpm-store/
+
+# ---- 日志与临时文件 ----
+*.log
+logs/
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- IDE / 编辑器 ----
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# ---- 本地环境与密钥 ----
+.env
+.env.*
+*.local

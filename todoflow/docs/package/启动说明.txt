@@ -1,0 +1,127 @@
+TodoFlow 个人待办清单与分类管理平台 —— 运行说明
+====================================================
+
+一、这份提交物里有什么
+----------------------------------------------------
+TodoFlow个人待办清单与分类管理平台-23060941-许棋辅/
+├─ todoflow/                     完整工程源码
+│   ├─ backend/                  Spring Boot 3 + MyBatis-Plus 后端（Maven 工程）
+│   ├─ frontend/                 Vue 3 + TypeScript 前端（Vite 工程）
+│   └─ docs/
+│       ├─ paper/                论文、设计图、测试结果 JSON
+│       ├─ screenshots/          正文引用的界面截图
+│       ├─ sql/                  建表脚本与演示数据
+│       └─ package/              与本目录相同的启动脚本（备份）
+├─ 运行程序/                     免安装、免编译即可运行的版本
+│   ├─ 1-初始化数据库.cmd         建库 + 建表 + 演示数据
+│   ├─ 2-启动后端.cmd             启动 jar（端口 8080）
+│   ├─ 3-启动前端.cmd             启动静态站点并打开浏览器（端口 5174）
+│   ├─ todoflow-backend.jar       已打包的后端程序
+│   ├─ 前端网页/                  已构建的前端静态文件
+│   ├─ serve.js                   零依赖静态服务器（同时代理 /api 到后端）
+│   ├─ schema.sql / demo_data.sql 数据库脚本
+│   └─ 启动说明.txt               本文件
+├─ 截图/
+│   ├─ 界面/                     论文附录 F 用到的 8 张界面图
+│   └─ 设计图/                   用例图、架构图、E-R 图
+└─ TodoFlow个人待办清单与分类管理平台-23060941-许棋辅.docx   论文正文
+
+
+二、环境要求
+----------------------------------------------------
+1. JDK 17 或更高版本（验证：java -version 输出 17.x）
+2. MySQL 8.0（验证：mysql --version 能执行）
+3. Node.js 18 或更高版本（验证：node -v）——仅第 3 步需要
+4. 以上三个命令都需要在 PATH 中可用
+
+
+三、启动步骤（三步，约 30 秒）
+----------------------------------------------------
+第 1 步：双击「1-初始化数据库.cmd」
+  · 按提示输入 MySQL 的 root 密码（空密码直接回车）
+  · 脚本会创建数据库 todoflow、4 张表，并写入演示数据
+  · 只在第一次运行时执行；重复运行 demo_data.sql 会产生重复数据
+  · 如果提示找不到 mysql 命令，请把 MySQL 的 bin 目录加入系统 PATH
+
+第 2 步：双击「2-启动后端.cmd」
+  · 数据库账号默认 todoflow / todoflow123，直接回车即可
+  · 如果你用的是 root 账号，用户名填 root、密码填你自己的密码
+  · 控制台出现 Started TodoFlowApplication 即启动成功
+  · 保持窗口打开，关闭窗口就停止服务
+
+第 3 步：双击「3-启动前端.cmd」
+  · 会自动打开浏览器 http://localhost:5174
+  · 若没有自动打开，手动访问 http://localhost:5174
+  · 同样保持窗口打开
+
+
+四、演示账号
+----------------------------------------------------
+普通用户： demo  / demo123      （有 5 个分类、30 条待办的真实演示数据）
+管理员：   admin / admin123     （可进入用户管理、公告管理）
+
+
+五、端口与接口
+----------------------------------------------------
+前端页面    http://localhost:5174    （serve.js 静态托管）
+后端接口    http://127.0.0.1:8080    （Spring Boot）
+接口代理    前端页面的 /api 请求由 serve.js 转发到 8080
+数据库      127.0.0.1:3306 / todoflow
+
+接口自检（不登录也能访问）：
+  http://localhost:8080/api/announcements/public
+
+
+六、常见问题
+----------------------------------------------------
+1. 前端页面能打开，但登录提示「网络异常」
+   → 第 2 步的后端没启动，或 8080 端口被占用。先看后端窗口是否还在。
+
+2. 启动报 8080 端口被占用
+   → 命令行执行：netstat -ano | findstr :8080 查到 PID 后结束该进程，
+     或修改 backend/src/main/resources/application.yml 里的 server.port。
+
+3. 连数据库报 Access denied
+   → 第 2 步里填的账号密码不对；确认第 1 步用的是同一个 root 密码。
+
+4. 连数据库报 Public Key Retrieval is not allowed / 时区错误
+   → 本项目 JDBC URL 已包含 serverTimezone=Asia/Shanghai&useSSL=false
+     &allowPublicKeyRetrieval=true，如自行改动过请恢复。
+
+5. 前端页面 404 或空白
+   → 确认「前端网页」目录完整（index.html 与 assets 都在）。
+
+6. 控制台中文乱码
+   → 本项目脚本已执行 chcp 65001；如仍乱码，可在窗口里手动执行一次
+     chcp 65001 再运行脚本。
+
+
+七、从源码重新构建（可选，验证用）
+----------------------------------------------------
+后端：
+  cd todoflow/backend
+  mvn clean package -DskipTests
+  产物：target/todoflow-backend-1.0.0.jar
+
+前端：
+  cd todoflow/frontend
+  npm install
+  npm run build
+  产物：dist/（复制到「运行程序/前端网页」即可）
+
+工程自检（无需启动服务）：
+  node todoflow/docs/package/tools/verify.mjs
+
+接口用例回归（需后端已启动）：
+  node todoflow/docs/package/tools/test_cases.mjs
+
+
+八、数据库设计说明
+----------------------------------------------------
+共 4 张表：t_user（用户）、t_category（分类）、t_todo（待办）、
+t_announcement（公告）。4 张表都带 deleted 逻辑删除字段与
+created_at / updated_at 时间字段。
+
+后端首次启动会自动执行 schema.sql（全部为 CREATE TABLE IF NOT EXISTS，
+可重复执行），并在用户表为空时写入演示数据，因此即使跳过第 1 步，
+只要数据库 todoflow 已存在，直接执行第 2 步也能看到完整界面。

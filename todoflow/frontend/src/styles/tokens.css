@@ -1,0 +1,113 @@
+/* ============================================================
+ * TodoFlow 设计令牌 · 便签墙（Sticky-note wall）
+ * 世界：暖纸质桌面 + 胡桃木导轨 + 五色便签 + 黄铜图钉
+ * 规则：纸只有两层（桌面/纸面），墨色文字，颜色只来自便签与状态
+ * ============================================================ */
+:root {
+  /* ---- 桌面与纸面 ---- */
+  --tf-desk: #e9e0cf;
+  --tf-desk-deep: #ded2bd;
+  --tf-paper: #fffdf7;
+  --tf-paper-2: #fbf5e9;
+  --tf-paper-3: #f3ecdd;
+  --tf-paper-line: #e6dac6;
+
+  /* ---- 线条 ---- */
+  --tf-line: #dfd3bf;
+  --tf-line-soft: #ede3d2;
+  --tf-line-strong: #c9b99c;
+
+  /* ---- 墨色文字 ---- */
+  --tf-ink: #241f18;
+  --tf-ink-2: #3a332a;
+  --tf-ink-muted: #5c5347;
+  --tf-ink-faint: #6f6558;
+
+  /* ---- 胡桃木导轨 ---- */
+  --tf-rail: #241d16;
+  --tf-rail-slot: #342a1e;
+  --tf-rail-hover: #3d3122;
+  --tf-rail-line: rgba(255, 244, 222, 0.09);
+  --tf-rail-line-strong: rgba(255, 244, 222, 0.18);
+  --tf-rail-ink: #f4ead8;
+  --tf-rail-soft: #c6b59a;
+  --tf-rail-muted: #a4927a;
+
+  /* ---- 黄铜（图钉、细节） ---- */
+  --tf-brass: #c49a4e;
+  --tf-brass-deep: #9a7636;
+  --tf-brass-light: #e6c98d;
+
+  /* ---- 笔迹（链接与焦点） ---- */
+  --tf-pen: #2b5f8e;
+  --tf-pen-deep: #1f4869;
+
+  /* ---- 状态（只在有意义处出现） ---- */
+  --tf-danger: #a8342a;
+  --tf-danger-bg: #f8e3df;
+  --tf-danger-line: #e6bdb6;
+  --tf-success: #2f6b4f;
+  --tf-success-bg: #e3f0e6;
+  --tf-success-line: #bcd8c4;
+  --tf-warning: #8a5a12;
+  --tf-warning-bg: #fbeed6;
+  --tf-warning-line: #e8d3ae;
+
+  /* ---- 便签纸（五色） ---- */
+  --tf-memo-1: #fdf2bd;
+  --tf-memo-2: #f8dcd9;
+  --tf-memo-3: #dcefdd;
+  --tf-memo-4: #dbe8f6;
+  --tf-memo-5: #e9dff2;
+  --tf-memo-1-deep: #f3e08f;
+  --tf-memo-2-deep: #eec3be;
+  --tf-memo-3-deep: #c3e2c6;
+  --tf-memo-4-deep: #c2d8ee;
+  --tf-memo-5-deep: #d8c9e7;
+
+  /* ---- 图表系列（纸质配色） ---- */
+  --tf-series-1: #2b5f8e;
+  --tf-series-2: #2f6b4f;
+  --tf-series-3: #b07d2a;
+  --tf-series-4: #a8342a;
+  --tf-series-5: #6b4f86;
+  --tf-series-6: #6f6558;
+
+  /* ---- 圆角（纸的角是软的） ---- */
+  --tf-r-xs: 3px;
+  --tf-r-sm: 5px;
+  --tf-r-md: 6px;
+  --tf-r-lg: 8px;
+  --tf-r-xl: 10px;
+  --tf-r-full: 9999px;
+
+  /* ---- 间距（4px 基准） ---- */
+  --tf-s-xxs: 4px;
+  --tf-s-xs: 8px;
+  --tf-s-sm: 12px;
+  --tf-s-md: 16px;
+  --tf-s-lg: 20px;
+  --tf-s-xl: 24px;
+  --tf-s-xxl: 32px;
+  --tf-s-xxxl: 48px;
+
+  /* ---- 字体 ---- */
+  --tf-font-sans: 'Inter Tight', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text',
+    'Segoe UI', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei UI', 'Microsoft YaHei',
+    'Noto Sans SC', sans-serif;
+  --tf-font-mono: 'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', 'Cascadia Code', Consolas,
+    'Liberation Mono', 'Courier New', monospace;
+
+  /* ---- 深度：纸贴桌面、便签贴纸、浮层 ---- */
+  --tf-shadow-paper: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 10px 20px -18px rgba(74, 54, 26, 0.5);
+  --tf-shadow-memo: 0 1px 0 rgba(255, 255, 255, 0.55) inset, 0 12px 20px -14px rgba(74, 54, 26, 0.45),
+    0 2px 3px rgba(74, 54, 26, 0.08);
+  --tf-shadow-memo-lift: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 22px 32px -18px rgba(74, 54, 26, 0.5),
+    0 3px 6px rgba(74, 54, 26, 0.1);
+  --tf-shadow-float: 0 30px 50px -30px rgba(64, 46, 24, 0.5), 0 2px 6px rgba(64, 46, 24, 0.08);
+  --tf-ring: 0 0 0 3px rgba(196, 154, 78, 0.35);
+
+  /* ---- 动效 ---- */
+  --tf-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --tf-dur: 220ms;
+}

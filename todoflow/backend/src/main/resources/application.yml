@@ -1,0 +1,51 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: todoflow-backend
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/todoflow?serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=utf8&useUnicode=true
+    username: todoflow
+    password: todoflow123
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+  sql:
+    init:
+      # schema.sql 内全部是 CREATE TABLE IF NOT EXISTS，可重复执行
+      mode: always
+      schema-locations: classpath:sql/schema.sql
+      encoding: UTF-8
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+    default-property-inclusion: non_null
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+todoflow:
+  jwt:
+    # 生产环境应换成随机密钥并通过环境变量注入
+    secret: todoflow-secret-key-for-course-design-2026-please-change-in-production
+    expire-hours: 168
+
+logging:
+  level:
+    com.todoflow: info
